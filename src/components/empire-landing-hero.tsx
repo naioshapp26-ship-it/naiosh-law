@@ -1,6 +1,9 @@
 "use client";
 
+"use client";
+
 import Link from "next/link";
+import { useAudioGuide } from "@/components/audio-guide/audio-guide-provider";
 
 const HERO_BG = "/newhome/media/legal-hero-desk.jpg";
 
@@ -21,6 +24,8 @@ const STATS = [
  * Content column parks on the visual RIGHT via RTL flex (not absolute offsets).
  */
 export function EmpireLandingHero() {
+  const { open: openAudioGuide } = useAudioGuide();
+
   return (
     <section className="hero hero-has-image hero-legal-ref" aria-label="قسم الهيرو الرئيسي">
       <div className="hero-legal-bg" aria-hidden="true">
@@ -48,6 +53,15 @@ export function EmpireLandingHero() {
           </p>
 
           <div className="hero-ctas hero-legal-ctas">
+            <button
+              type="button"
+              className="btn hero-cta-pill magnetic-btn hero-cta-audio-guide"
+              onClick={() => openAudioGuide()}
+              aria-label="فتح الدليل الصوتي"
+            >
+              <i className="fas fa-volume-high" aria-hidden="true" />
+              <span>الدليل الصوتي</span>
+            </button>
             {CTA_BUTTONS.map((btn) => (
               <Link
                 key={btn.label}

@@ -7,6 +7,7 @@ import { DarkModeToggle } from "@/components/color-mode";
 import { useSiteTheme } from "@/components/theme-provider";
 import { DEFAULT_PUBLIC_LOGO } from "@/lib/site-settings";
 import { NAIOSH_OWNERSHIP_PAGE_HREF } from "@/data/naiosh-ownership-menu";
+import { useAudioGuide } from "@/components/audio-guide/audio-guide-provider";
 
 type Props = {
   variant?: "dark" | "landing";
@@ -46,6 +47,7 @@ const LANDING_LINKS = [
  */
 export function Navbar({ variant = "dark" }: Props) {
   const pathname = usePathname();
+  const { open: openAudioGuide } = useAudioGuide();
   const { logoSrc } = useSiteTheme();
   const headerLogoSrc = logoSrc?.trim() || DEFAULT_PUBLIC_LOGO;
   const isLanding = variant === "landing";
@@ -168,6 +170,18 @@ export function Navbar({ variant = "dark" }: Props) {
             </Link>
             <nav className="nav-links" aria-label="روابط الصفحات">
               <span className="nav-active-indicator" id="nav-active-indicator" aria-hidden="true" />
+              <button
+                type="button"
+                className="nav-audio-guide-link"
+                aria-label="الدليل الصوتي"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openAudioGuide();
+                }}
+              >
+                <i className="fas fa-volume-high" aria-hidden="true" />
+                <span>الدليل الصوتي</span>
+              </button>
               {LANDING_LINKS.map((link) => {
                 const active = isLinkActive(link.href, link.label);
                 return (

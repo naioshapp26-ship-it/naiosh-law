@@ -68,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="/newhome/legal-identity-overrides.css?v=da-header-pill-20261031"
           data-erp-home="1"
         />
+        <link rel="stylesheet" href="/newhome/audio-guide.css?v=1" data-erp-home="1" />
         {/* ERP studio chrome in root head — avoids FOUC / overlapping text on first paint of مهامي and other ERP tables */}
         <link rel="stylesheet" href="/erp-app/studio.css?v=unify-page-layout-20261101" data-erp-studio="1" />
         <link rel="stylesheet" href="/erp-app/hq.css?v=dark-contrast-20261026" data-erp-hq="1" />
