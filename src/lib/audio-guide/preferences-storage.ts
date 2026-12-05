@@ -1,6 +1,6 @@
 import { DEFAULT_AUDIO_GUIDE_PREFERENCES, type AudioGuidePreferences } from "./types";
 
-const STORAGE_KEY = "naiosh-law-audio-guide-prefs-v1";
+const STORAGE_KEY = "naiosh-law-audio-guide-prefs-v2";
 
 export function loadAudioGuidePreferences(): AudioGuidePreferences {
   if (typeof window === "undefined") return DEFAULT_AUDIO_GUIDE_PREFERENCES;

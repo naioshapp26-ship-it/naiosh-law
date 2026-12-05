@@ -28,6 +28,9 @@ function voiceMatchesDialect(voice: SpeechSynthesisVoice, dialect: string): bool
   if (target.startsWith("en-")) {
     return lang === target || lang.startsWith(`${target}-`) || lang.startsWith("en");
   }
+  if (target.startsWith("ur")) {
+    return lang.startsWith("ur");
+  }
   return lang.startsWith(target);
 }
 
@@ -36,6 +39,7 @@ export function filterVoicesForDialect(voices: SpeechSynthesisVoice[], dialect: 
   if (matched.length > 0) return matched;
   if (dialect.startsWith("ar")) return voices.filter((v) => v.lang.toLowerCase().startsWith("ar"));
   if (dialect.startsWith("en")) return voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
+  if (dialect.startsWith("ur")) return voices.filter((v) => v.lang.toLowerCase().startsWith("ur"));
   return voices;
 }
 
@@ -66,7 +70,7 @@ export async function speakText(text: string, prefs: AudioGuidePreferences, hand
 
   stopSpeech();
 
-  const dialect = resolveSpeechLang(prefs.language, prefs.arabicDialect, prefs.englishDialect);
+  const dialect = resolveSpeechLang(prefs);
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = dialect;
   utterance.rate = prefs.rate;

@@ -26,15 +26,6 @@ export function EmpireLandingHero() {
 
   return (
     <section className="hero hero-has-image hero-legal-ref" aria-label="قسم الهيرو الرئيسي">
-      <button
-        type="button"
-        className="hero-audio-guide-fab"
-        onClick={() => openAudioGuide()}
-        aria-label="الدليل الصوتي"
-        title="الدليل الصوتي"
-      >
-        <i className="fas fa-volume-high" aria-hidden="true" />
-      </button>
       <div className="hero-legal-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={HERO_BG} alt="" loading="eager" decoding="async" />
@@ -60,6 +51,20 @@ export function EmpireLandingHero() {
           </p>
 
           <div className="hero-ctas hero-legal-ctas">
+            <button
+              type="button"
+              className="btn hero-cta-pill magnetic-btn hero-audio-guide-promo"
+              onClick={() => openAudioGuide()}
+              aria-label="فتح الدليل الصوتي — عربي فصحى ولهجات وإنجليزي وأوردو"
+            >
+              <span className="hero-audio-guide-promo-icon" aria-hidden="true">
+                <i className="fas fa-headphones" />
+              </span>
+              <span className="hero-audio-guide-promo-copy">
+                <strong>الدليل الصوتي</strong>
+                <small>عربي فصحى · لهجات · English · اردو</small>
+              </span>
+            </button>
             {CTA_BUTTONS.map((btn) => (
               <Link
                 key={btn.label}

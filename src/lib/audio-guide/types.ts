@@ -1,4 +1,4 @@
-export type AudioGuideLanguage = "ar" | "en";
+export type AudioGuideLanguage = "ar" | "en" | "ur";
 
 export type ArabicDialectCode =
   | "ar"
@@ -19,12 +19,15 @@ export type ArabicDialectCode =
 
 export type EnglishDialectCode = "en-US" | "en-GB";
 
-export type AudioGuideDialect = ArabicDialectCode | EnglishDialectCode;
+export type UrduDialectCode = "ur-PK" | "ur-IN";
+
+export type AudioGuideDialect = ArabicDialectCode | EnglishDialectCode | UrduDialectCode;
 
 export type AudioGuidePreferences = {
   language: AudioGuideLanguage;
   arabicDialect: ArabicDialectCode;
   englishDialect: EnglishDialectCode;
+  urduDialect: UrduDialectCode;
   voiceURI: string | null;
   rate: number;
   pitch: number;
@@ -33,8 +36,9 @@ export type AudioGuidePreferences = {
 
 export const DEFAULT_AUDIO_GUIDE_PREFERENCES: AudioGuidePreferences = {
   language: "ar",
-  arabicDialect: "ar-EG",
+  arabicDialect: "ar",
   englishDialect: "en-US",
+  urduDialect: "ur-PK",
   voiceURI: null,
   rate: 0.95,
   pitch: 1,
