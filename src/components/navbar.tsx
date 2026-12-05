@@ -170,32 +170,39 @@ export function Navbar({ variant = "dark" }: Props) {
             </Link>
             <nav className="nav-links" aria-label="روابط الصفحات">
               <span className="nav-active-indicator" id="nav-active-indicator" aria-hidden="true" />
-              <button
-                type="button"
-                className="nav-audio-guide-link"
-                aria-label="الدليل الصوتي"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openAudioGuide();
-                }}
-              >
-                <i className="fas fa-volume-high" aria-hidden="true" />
-                <span>الدليل الصوتي</span>
-              </button>
               {LANDING_LINKS.map((link) => {
                 const active = isLinkActive(link.href, link.label);
+                const showAudioGuideAfterHome = link.label === "الرئيسية";
                 return (
-                  <Link
-                    key={`${link.href}-${link.label}`}
-                    href={link.href}
-                    className={[link.className, active ? "active" : ""].filter(Boolean).join(" ") || undefined}
-                    aria-label={link.label}
-                    aria-current={active ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    {link.icon ? <i className={`fas ${link.icon}`} aria-hidden="true" /> : null}
-                    <span>{link.label}</span>
-                  </Link>
+                  <span key={`${link.href}-${link.label}`} className="nav-link-wrap">
+                    <Link
+                      href={link.href}
+                      className={[link.className, active ? "active" : ""].filter(Boolean).join(" ") || undefined}
+                      aria-label={link.label}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.icon ? <i className={`fas ${link.icon}`} aria-hidden="true" /> : null}
+                      <span>{link.label}</span>
+                    </Link>
+                    {showAudioGuideAfterHome ? (
+                      <button
+                        type="button"
+                        className="nav-audio-guide-link"
+                        aria-label="الدليل الصوتي — فتح الدليل الصوتي للمنصة"
+                        title="الدليل الصوتي"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          openAudioGuide();
+                        }}
+                      >
+                        <span className="nav-audio-guide-icon" aria-hidden="true">
+                          <i className="fas fa-volume-high" />
+                        </span>
+                        <span className="nav-audio-guide-label">الدليل الصوتي</span>
+                      </button>
+                    ) : null}
+                  </span>
                 );
               })}
             </nav>

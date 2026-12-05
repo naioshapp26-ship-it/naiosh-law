@@ -1,27 +1,116 @@
-.nav-audio-guide-link {
+.nav-link-wrap {
+  display: contents;
+}
+
+body.homepage .nav-links .nav-audio-guide-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  margin-inline: 2px;
+  padding: 0.2rem 0.65rem 0.2rem 0.35rem !important;
+  min-height: 32px;
+  border: 1px solid rgba(201, 168, 74, 0.55) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(16, 29, 50, 0.92), rgba(28, 44, 78, 0.88)) !important;
+  color: #f5e6b8 !important;
+  -webkit-text-fill-color: #f5e6b8 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.1;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+body.homepage .nav-links .nav-audio-guide-link:hover,
+body.homepage .nav-links .nav-audio-guide-link:focus-visible {
+  transform: translateY(-2px);
+  border-color: #e8c85a !important;
+  box-shadow: 0 6px 18px rgba(201, 168, 74, 0.35);
+}
+
+.nav-audio-guide-icon {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
-  color: #f8e7b0 !important;
-  border-radius: 999px;
-  padding: 0.35rem 0.85rem !important;
-  font-weight: 700;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e8c85a, #b8941f);
+  color: #1a1203;
+  font-size: 0.75rem;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
 }
 
-.nav-audio-guide-link i {
-  color: #ffd76a;
+.nav-audio-guide-label {
+  white-space: nowrap;
 }
 
-.hero-cta-audio-guide {
-  border: 1px solid rgba(212, 175, 55, 0.55);
-  background: linear-gradient(135deg, rgba(8, 18, 40, 0.82), rgba(20, 36, 72, 0.9));
+.hero-audio-guide-fab {
+  position: absolute;
+  z-index: 4;
+  top: clamp(5.5rem, 14vh, 7.5rem);
+  inset-inline-start: clamp(1rem, 4vw, 2.5rem);
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid rgba(232, 200, 90, 0.65);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(16, 29, 50, 0.94), rgba(40, 58, 98, 0.9));
   color: #ffe9a8;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(232, 200, 90, 0.12);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: hero-audio-guide-pulse 2.8s ease-in-out infinite;
 }
 
-.hero-cta-audio-guide:hover {
-  filter: brightness(1.08);
+.hero-audio-guide-fab:hover,
+.hero-audio-guide-fab:focus-visible {
+  transform: scale(1.06);
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 6px rgba(232, 200, 90, 0.2);
+}
+
+@keyframes hero-audio-guide-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 0 4px rgba(232, 200, 90, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 8px 28px rgba(0, 0, 0, 0.35),
+      0 0 0 8px rgba(232, 200, 90, 0.22);
+  }
+}
+
+@media (max-width: 900px) {
+  body.homepage .nav-links .nav-audio-guide-link {
+    width: 100%;
+    justify-content: flex-start;
+    margin: 0.35rem 0;
+    padding: 0.65rem 0.85rem !important;
+    font-size: 14px !important;
+  }
+
+  .hero-audio-guide-fab {
+    top: auto;
+    bottom: 1.25rem;
+    inset-inline-start: 1rem;
+  }
 }
 
 .audio-guide-backdrop {

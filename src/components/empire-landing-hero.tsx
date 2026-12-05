@@ -1,7 +1,5 @@
 "use client";
 
-"use client";
-
 import Link from "next/link";
 import { useAudioGuide } from "@/components/audio-guide/audio-guide-provider";
 
@@ -28,6 +26,15 @@ export function EmpireLandingHero() {
 
   return (
     <section className="hero hero-has-image hero-legal-ref" aria-label="قسم الهيرو الرئيسي">
+      <button
+        type="button"
+        className="hero-audio-guide-fab"
+        onClick={() => openAudioGuide()}
+        aria-label="الدليل الصوتي"
+        title="الدليل الصوتي"
+      >
+        <i className="fas fa-volume-high" aria-hidden="true" />
+      </button>
       <div className="hero-legal-bg" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={HERO_BG} alt="" loading="eager" decoding="async" />
@@ -53,15 +60,6 @@ export function EmpireLandingHero() {
           </p>
 
           <div className="hero-ctas hero-legal-ctas">
-            <button
-              type="button"
-              className="btn hero-cta-pill magnetic-btn hero-cta-audio-guide"
-              onClick={() => openAudioGuide()}
-              aria-label="فتح الدليل الصوتي"
-            >
-              <i className="fas fa-volume-high" aria-hidden="true" />
-              <span>الدليل الصوتي</span>
-            </button>
             {CTA_BUTTONS.map((btn) => (
               <Link
                 key={btn.label}
