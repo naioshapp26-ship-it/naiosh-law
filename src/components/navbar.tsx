@@ -172,39 +172,35 @@ export function Navbar({ variant = "dark" }: Props) {
               <span className="nav-active-indicator" id="nav-active-indicator" aria-hidden="true" />
               {LANDING_LINKS.map((link) => {
                 const active = isLinkActive(link.href, link.label);
-                const showAudioGuideAfterHome = link.label === "الرئيسية";
                 return (
-                  <span key={`${link.href}-${link.label}`} className="nav-link-wrap">
-                    <Link
-                      href={link.href}
-                      className={[link.className, active ? "active" : ""].filter(Boolean).join(" ") || undefined}
-                      aria-label={link.label}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      {link.icon ? <i className={`fas ${link.icon}`} aria-hidden="true" /> : null}
-                      <span>{link.label}</span>
-                    </Link>
-                    {showAudioGuideAfterHome ? (
-                      <button
-                        type="button"
-                        className="nav-audio-guide-link"
-                        aria-label="الدليل الصوتي — فتح الدليل الصوتي للمنصة"
-                        title="الدليل الصوتي"
-                        onClick={() => {
-                          setMenuOpen(false);
-                          openAudioGuide();
-                        }}
-                      >
-                        <span className="nav-audio-guide-icon" aria-hidden="true">
-                          <i className="fas fa-volume-high" />
-                        </span>
-                        <span className="nav-audio-guide-label">الدليل الصوتي</span>
-                      </button>
-                    ) : null}
-                  </span>
+                  <Link
+                    key={`${link.href}-${link.label}`}
+                    href={link.href}
+                    className={[link.className, active ? "active" : ""].filter(Boolean).join(" ") || undefined}
+                    aria-label={link.label}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {link.icon ? <i className={`fas ${link.icon}`} aria-hidden="true" /> : null}
+                    <span>{link.label}</span>
+                  </Link>
                 );
               })}
+              <button
+                type="button"
+                className="nav-audio-guide-link"
+                aria-label="الدليل الصوتي — فتح الدليل الصوتي للمنصة"
+                title="الدليل الصوتي"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openAudioGuide();
+                }}
+              >
+                <span className="nav-audio-guide-icon" aria-hidden="true">
+                  <i className="fas fa-volume-high" />
+                </span>
+                <span className="nav-audio-guide-label">الدليل الصوتي</span>
+              </button>
             </nav>
           </div>
 
@@ -224,6 +220,15 @@ export function Navbar({ variant = "dark" }: Props) {
 
           <div className="auth-actions-shell" aria-label="إجراءات الحساب">
             <div className="auth-actions">
+              <button
+                type="button"
+                className="auth-audio-guide-icon-btn"
+                aria-label="الدليل الصوتي"
+                title="الدليل الصوتي"
+                onClick={() => openAudioGuide()}
+              >
+                <i className="fas fa-volume-high" aria-hidden="true" />
+              </button>
               <DarkModeToggle />
               <Link href="/create-page" className="auth-btn magnetic-btn">
                 أنشئ صفحتك

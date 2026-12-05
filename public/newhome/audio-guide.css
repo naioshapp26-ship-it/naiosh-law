@@ -1,8 +1,5 @@
-.nav-link-wrap {
-  display: contents;
-}
-
 body.homepage .nav-links .nav-audio-guide-link {
+  flex-shrink: 0;
   position: relative;
   z-index: 1;
   display: inline-flex !important;
@@ -53,9 +50,31 @@ body.homepage .nav-links .nav-audio-guide-link:focus-visible {
   white-space: nowrap;
 }
 
+.auth-audio-guide-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 74, 0.55);
+  background: linear-gradient(145deg, #e8c85a, #b8941f);
+  color: #1a1203;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.auth-audio-guide-icon-btn:hover,
+.auth-audio-guide-icon-btn:focus-visible {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(201, 168, 74, 0.35);
+}
+
 .hero-audio-guide-fab {
   position: absolute;
-  z-index: 4;
+  z-index: 12;
   top: clamp(5.5rem, 14vh, 7.5rem);
   inset-inline-start: clamp(1rem, 4vw, 2.5rem);
   width: 3.25rem;
