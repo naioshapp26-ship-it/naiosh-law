@@ -75,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/erp-app/page-hero.css?v=unify-page-hero-20261031b" data-erp-page-hero="1" />
         <link rel="stylesheet" href="/erp-app/page-layout.css?v=unify-page-layout-20261101b" data-erp-page-layout="1" />
         <link rel="stylesheet" href="/erp-app/erp-theme.css?v=dark-contrast-20261026b" data-erp-theme="1" />
+        <script src="/naiosh-voice/naiosh-voice-engine.js?v=1" defer />
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark-mode');document.documentElement.style.colorScheme='dark'}}catch(_){}`,

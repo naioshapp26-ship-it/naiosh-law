@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getAudioGuideScript } from "@/lib/audio-guide/content";
 import {
@@ -83,6 +83,15 @@ export function AudioGuideModal({ open, onClose, prefs, onPrefsChange }: Props) 
       onError: () => setStatus("idle"),
     });
   };
+
+  // استماع بضغطة واحدة: يبدأ الدليل فور فتحه
+  const startRef = useRef(startPlay);
+  useEffect(() => {
+    startRef.current = startPlay;
+  });
+  useEffect(() => {
+    if (open) void startRef.current();
+  }, [open]);
 
   const pause = () => {
     pauseSpeech();
