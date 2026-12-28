@@ -31,6 +31,8 @@ model User {
   active    Boolean  @default(true)
   /// Bumped on password change — JWTs issued before this instant are rejected
   passwordChangedAt DateTime?
+  /// Linked NAIOSH Hub account (unified login)
+  hubSub    String?  @unique
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

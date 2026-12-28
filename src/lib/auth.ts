@@ -38,11 +38,12 @@ export type AuthPayload = {
   iat?: number;
 };
 
+export function getJwtSecret() {
+  return process.env.JWT_SECRET?.trim() || "naiosh-law-dev-secret-change-in-production";
+}
+
 function getSecret() {
-  const secret =
-    process.env.JWT_SECRET?.trim() ||
-    "naiosh-law-dev-secret-change-in-production";
-  return new TextEncoder().encode(secret);
+  return new TextEncoder().encode(getJwtSecret());
 }
 
 export async function signToken(payload: AuthPayload) {

@@ -241,6 +241,20 @@ function LoginInner() {
             </div>
           ) : null}
 
+          <a
+            href={`/auth/hub/start${nextPath ? `?next=${encodeURIComponent(nextPath)}` : ""}`}
+            className="erp-login-submit"
+            style={{ textDecoration: "none" }}
+          >
+            الدخول بحساب نايوش هوب
+          </a>
+          <p className="erp-login-hint" style={{ margin: "0.6rem 0 0" }}>
+            حساب واحد لكل أنظمة نايوش
+          </p>
+          <div className="erp-login-divider">
+            <span>أو بحسابك السابق في نايوش لو</span>
+          </div>
+
           <form onSubmit={onSubmit} className="erp-login-form">
             <div>
               <label htmlFor="email" className="erp-login-label">
@@ -325,7 +339,7 @@ function LoginInner() {
           <p style={{ textAlign: "center", marginTop: "1rem", fontWeight: 700 }}>
             عميل جديد؟{" "}
             <Link href="/register" style={{ color: "#B79A61", textDecoration: "underline" }}>
-              إنشاء حساب بوابة العميل
+              أنشئ حسابك في نايوش هوب
             </Link>
           </p>
 
